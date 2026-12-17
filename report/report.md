@@ -308,7 +308,7 @@ zero-decay label. The within-test model of §3 varies only answer sampling, so
 it bounds run-to-run variability from below, and its parameter m is assumed,
 not measured. The reconstruction in §6 describes the v7 test, replaced on
 2026-09-16. The live-board figures of §3 are a snapshot of the working-phase
-board, not the final ranking, which the organizers compute on a fresh set. The
+board, not the final ranking, which the organizers computed on a fresh set of 89 labels (Appendix G). The
 code of 932626 and 932631 is reconstructed from commits whose timestamps match
 the submissions to the minute; only the 933057 bundle survives as a file and
 matches its commit byte for byte. And the central negative claim --- that no
@@ -702,7 +702,7 @@ are reproducible from the repository alone, up to the sampling noise
 quantified in §3.
 
 **Which script gives which number.** `report/power.py`: every power number in
-§3 and Appendix C, and the null tails (about a minute on a CPU, fixed seed);
+§3 and Appendix C, the null tails and the 89-label final set (about a minute and a half on a CPU, fixed seed);
 `report/runnoise.py`: the within-test model of §3 and Appendix D;
 `report/ci80.py`: Table 3, the clustered intervals and the `train-main-v2`
 bound of §4; `report/signmodel.py`: Table 4 and the perturbation figures of
@@ -722,9 +722,15 @@ re-run. `analysis/` also holds the corpus work behind Appendix E (`cv.py`,
 entries made after it; we made no submission after 2026-09-19, so we have no
 entry on it. Measured against the board snapshot of 2026-11-01 07:04 UTC, our best
 Small-track score (8/14) would rank about 70th of 139 teams and the Main-track
-constant (11/21) about 55th of 121. The final ranking is computed by the
-organizers on a fresh, unpublished set and was not known when this report
-was written. The submissions named for prize evaluation are 932631 (Small
+constant (11/21) about 55th of 121. The final ranking, announced on
+2026-12-16, used balanced accuracy on a hidden set of 89 robustness labels
+(model--problem pairs whose label reliability could be verified statistically);
+the announcement lists scores for the prize-winning entries only, so the final
+standing of our entries is not known to us. For a balanced set of 89 cases and
+the deployed rule, `report/power.py` gives power 0.61--0.62 at AUC 0.65 (four or
+five model groups) and reaches 80% from AUC 0.69--0.70, against 0.16 and 0.98 on
+the 14-case Small test of §3. One score near 0.75 on 89 labels still carries a
+binomial standard error of about 4.6 points. The submissions named for prize evaluation are 932631 (Small
 track) and 933057 (Main track), both `self-consistency`.
 
 **All submissions** (Codabench user `obarskyi`, competition 16180; dates are

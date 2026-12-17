@@ -139,6 +139,25 @@ def null_tails():
         print(f"{sid:<20} s_min={s_min}  P(correct {side} {obs}):  " + ", ".join(rows))
 
 
+def final_set():
+    print("\n=== Final ranking set announced 2026-12-16: 89 labels, balanced, alpha 0.05 ===")
+    print(f"{'groups':>6} {'crit':>9} {'alpha':>6} {'AUC':>5} {'pow non-rand':>13} {'pow rand':>9}")
+    n = 89
+    n_pos, n_neg = n // 2, n - n // 2
+    for k in (4, 5):
+        g = groups_for(n, k)
+        c, gm, a_nr = critical(exact_null(n, n_pos, n_robust_calls(n, g)))
+        for auc in (0.65, 0.70):
+            pn, pr = power(simulate(n_pos, n_neg, auc, n_iter=100000, groups=g), c, gm)
+            print(f"{k:>6} {c:>5}/{n:<3} {a_nr:>6.3f} {auc:>5.2f} {pn:>13.3f} {pr:>9.3f}")
+        for auc in np.arange(0.60, 0.991, 0.01):
+            if power(simulate(n_pos, n_neg, auc, n_iter=100000, groups=g), c, gm)[1] >= 0.80:
+                print(f"{k:>6} groups: minimum AUC detected with 80% power (randomized test): {auc:.2f}")
+                break
+    for acc in (0.75, 0.80):
+        print(f"binomial standard error of one score near {acc:.2f} on {n} labels: {np.sqrt(acc * (1 - acc) / n):.3f}")
+
+
 def main():
     report("Small track v8, deployed per-model median", 7, 7, SMALL_GROUPS)
     report("Main track v8, deployed per-model median", 10, 11, MAIN_GROUPS)
@@ -165,6 +184,7 @@ def main():
         print(f"AUC={auc:.2f}: E|delta| = {d.mean():.2f} cases, P(|delta| >= 3) = {(d >= 3).mean():.3f}")
 
     null_tails()
+    final_set()
 
 
 if __name__ == "__main__":

@@ -46,3 +46,14 @@ the wrong parity cannot produce the observed score and is skipped
 932631 Small 8/14    s_min=8  P(correct >= 8):  s=9: 0.500, s=11: 0.500, s=13: 0.500
 933231 Small 5/14    s_min=8  P(correct <= 5):  s=8: 0.296, s=10: 0.280, s=12: 0.231
 933057 Main 7/21     s_min=11  P(correct <= 7):  s=12: 0.142, s=14: 0.140, s=16: 0.126, s=18: 0.090
+
+=== Final ranking set announced 2026-12-16: 89 labels, balanced, alpha 0.05 ===
+groups      crit  alpha   AUC  pow non-rand  pow rand
+     4    52/89   0.035  0.65         0.571     0.619
+     4    52/89   0.035  0.70         0.817     0.845
+     4 groups: minimum AUC detected with 80% power (randomized test): 0.69
+     5    52/89   0.035  0.65         0.565     0.614
+     5    52/89   0.035  0.70         0.806     0.836
+     5 groups: minimum AUC detected with 80% power (randomized test): 0.70
+binomial standard error of one score near 0.75 on 89 labels: 0.046
+binomial standard error of one score near 0.80 on 89 labels: 0.042
